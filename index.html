@@ -305,6 +305,8 @@
   .show-hero .slogan{margin:9px auto 0;font-size:clamp(16px,2.6vw,21px);font-weight:700;color:rgba(255,255,255,.94);max-width:640px;line-height:1.35}
   .show-hero .who-line{margin:10px 0 0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8);font-weight:800}
   .show-body{padding:22px 44px 28px}
+  .show-video-wrap{margin:0 0 20px}
+  .show-video-wrap video{display:block;width:100%;max-width:420px;margin:0 auto;border-radius:18px;background:#000}
   .sim-label{display:inline-flex;align-items:center;gap:8px;background:rgba(255,176,66,.14);border:1px solid rgba(255,176,66,.6);color:#ffcf87;font-size:12.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
   .sim-label i{width:8px;height:8px;border-radius:50%;background:#ffb042;animation:blink 1.2s infinite}
   @keyframes blink{50%{opacity:.25}}
@@ -1395,6 +1397,17 @@
      mantém a proporção da arte, então nada é cortado no PC */
   .show-banner[data-id="more"]{max-height:none}
 
+  /* ---------- VITTA, GOVA AI e VITRA: capa em arte cheia ----------
+     Igual ao MORE! e ao FORJAS LABS: a imagem preenche o topo do
+     cartão e da página interna de ponta a ponta, sem faixa em cima
+     nem embaixo. */
+  .running-card[data-id="vitta"] .running-media img,
+  .show-banner[data-id="vitta"] img{object-fit:cover;object-position:50% 50%}
+  .running-card[data-id="gova"] .running-media img,
+  .show-banner[data-id="gova"] img{object-fit:cover;object-position:50% 50%}
+  .running-card[data-id="vitra"] .running-media img,
+  .show-banner[data-id="vitra"] img{object-fit:cover;object-position:50% 50%}
+
   /* ---------- crédito do desenvolvedor no rodapé ---------- */
   .dev-credit{text-align:center;margin:0 auto;padding:26px 16px 30px;border-top:1px solid rgba(28,47,94,.6)}
   .dev-credit p{margin:0;text-align:center;line-height:1.3;color:var(--muted);font-size:16px}
@@ -1792,6 +1805,9 @@
       </div>
     </section>
     <div class="show-body">
+      <section class="show-video-wrap hidden" id="showVideoWrap" aria-label="Vídeo do aplicativo">
+        <video id="showVideo" controls preload="metadata" playsinline></video>
+      </section>
       <div id="showDemo">
         <span class="sim-label"><i></i>Demonstração simulada</span>
         <div class="stage">
@@ -1873,7 +1889,7 @@ var CATS = [
   {id:"labs", title:"Labs", sub:"Criar, monitorar e publicar a sua ideia numa tela só"}
 ];
 var PRODUCTS = [
-  {id:"vitta", seal:"Clínica virtual do médico", slogan:"Saúde com tecnologia e inteligência artificial.", cat:"saude", name:"VITTA", word:"VITTA", sub:"Clínica Virtual", icon:"vittaClinicaVirtual",
+  {id:"vitta", video:"videos/reel-vitta-02.mp4", seal:"Clínica virtual do médico", slogan:"Saúde com tecnologia e inteligência artificial.", cat:"saude", name:"VITTA", word:"VITTA", sub:"Clínica Virtual", icon:"vittaClinicaVirtual",
    who:"Para médicos e clínicas",
    desc:"A clínica virtual de cada médico ou clínica: um aplicativo próprio, com o nome e a marca dele, para oferecer seus serviços — vendido como SaaS, com módulos em separado ou pacote completo.",
    feats:["Sua marca: a clínica virtual é do médico ou da clínica","Módulos em separado ou pacote completo, do consultório ao hospital","Agenda, pacientes, prontuário, teleconsulta e receitas azul e amarela","Documentos, financeiro, relatórios e indicadores conforme o plano","Sem venda de consulta e sem comissão"],
@@ -1881,7 +1897,7 @@ var PRODUCTS = [
    tile:"radial-gradient(420px 220px at 80% 0%,rgba(37,211,102,.45),transparent 60%),linear-gradient(135deg,#04231c,#065f4a 70%,#0a8f6a)",
    price:99, unit:"/mês", plans:[["Essencial",99,"Agenda, pacientes e prontuário"],["Profissional",179,"Tudo do Essencial, mais teleconsulta, receitas azul e amarela, documentos e financeiro"],["Premium",249,"Tudo do Profissional, mais relatórios, indicadores e exportação CSV"]],
    keys:"vitta saude clinica virtual medico clinica hospital saas modulos marca propria teleconsulta prontuario agenda pacientes paciente consultorio equipe receita azul amarela documentos financeiro relatorios indicadores administrador hospitalar"},
-  {id:"more", seal:"Administrador condominial", slogan:"Tecnologia que facilita. Gestão que valoriza.", cat:"gestao", name:"MORE!", word:"MORE!", sub:"Administrador Condominial", icon:"moreCondominio",
+  {id:"more", video:"videos/reel-more-02.mp4", seal:"Administrador condominial", slogan:"Tecnologia que facilita. Gestão que valoriza.", cat:"gestao", name:"MORE!", word:"MORE!", sub:"Administrador Condominial", icon:"moreCondominio",
    who:"Administrador condominial para síndicos, administradoras e moradores",
    desc:"O MORE! é o administrador condominial: a administração completa do condomínio num painel só — chamados, moradores, assembleias, financeiro, boletos e o Síndico Virtual atendendo os moradores.",
    feats:["Administração completa do condomínio num painel só","Chamados, ocorrências e moradores organizados","Financeiro, boletos e prestação de contas com transparência","Assembleias e comunicação com os moradores","Síndico Virtual atendendo os moradores"],
@@ -1889,7 +1905,7 @@ var PRODUCTS = [
    tile:"radial-gradient(420px 220px at 80% 0%,rgba(45,212,191,.5),transparent 60%),linear-gradient(135deg,#04211d,#065e52 70%,#0a8f7d)",
    price:99, unit:"/mês por condomínio", plans:[["Essencial",99],["Profissional",199],["Empresarial",399]],
    keys:"more morar administrador condominial administracao condominio sindico administradora boleto chamado morador predio assembleia"},
-  {id:"gova", seal:"Para empresas que querem crescer com IA", slogan:"Sua empresa. Um futuro inteligente.", cat:"empresas", name:"GOVA AI", word:"GOVA AI", sub:"Sua empresa. Um futuro inteligente.", icon:"govaEmpresaIA",
+  {id:"gova", video:"videos/reel-gova-02.mp4", seal:"Para empresas que querem crescer com IA", slogan:"Sua empresa. Um futuro inteligente.", cat:"empresas", name:"GOVA AI", word:"GOVA AI", sub:"Sua empresa. Um futuro inteligente.", icon:"govaEmpresaIA",
    who:"Para empresas que querem crescer com IA",
    desc:"Crie, estruture e gerencie a empresa com departamentos e agentes de IA trabalhando junto com a sua equipe.",
    feats:["Departamentos e agentes de IA por área","Financeiro e documentos centralizados","Estrutura de empresa grande, sem custo de empresa grande"],
@@ -1897,7 +1913,7 @@ var PRODUCTS = [
    tile:"radial-gradient(420px 220px at 80% 0%,rgba(61,217,232,.5),transparent 60%),linear-gradient(135deg,#04141f,#064a5e 70%,#0a7d94)",
    price:79, unit:"/mês", plans:[["Essencial",79],["Profissional",179],["Empresarial",399]],
    keys:"empresa ia inteligencia artificial agentes departamentos gestao financeiro documentos cnpj mei imposto guia contrato burocracia autonomo abrir empresa"},
-  {id:"orion", seal:"Inteligência e OSINT", slogan:"Inteligência que encontra. Tecnologia que protege.", cat:"inteligencia", name:"ORION Intelligence", word:"ORION", sub:"Intelligence", icon:"orionBuscaInteligencia",
+  {id:"orion", video:"videos/reel-orion-02.mp4", seal:"Inteligência e OSINT", slogan:"Inteligência que encontra. Tecnologia que protege.", cat:"inteligencia", name:"ORION Intelligence", word:"ORION", sub:"Intelligence", icon:"orionBuscaInteligencia",
    who:"Para quem investiga e pesquisa",
    desc:"OSINT e inteligência numa busca só: a Busca Total detecta CPF, telefone, e-mail, @usuário, CNPJ ou placa e cruza todas as frentes em paralelo.",
    feats:["Relatório consolidado com fonte e link em cada achado","Arsenal com 751 ferramentas de OSINT e cibersegurança em 26 categorias","Narrativa da IA, linha do tempo e exportação em PDF"],
@@ -1905,7 +1921,7 @@ var PRODUCTS = [
    tile:"radial-gradient(420px 220px at 80% 0%,rgba(61,217,232,.5),transparent 60%),linear-gradient(135deg,#050f33,#0a2a6b 70%,#0d47b8)",
    price:49, unit:"/mês", plans:[["Essencial",49],["Profissional",129],["Empresarial",299]],
    keys:"osint investigacao busca cpf telefone email usuario cnpj placa inteligencia sniper"},
-  {id:"forjas", seal:"Plataforma de criação com IA", slogan:"A fábrica onde suas ideias se tornam realidade.", cat:"labs", name:"FORJAS LABS", word:"FORJAS LABS", sub:"Plataforma de criação com IA", icon:"forjasFabrica",
+  {id:"forjas", video:"videos/reel-forjas-02.mp4", seal:"Plataforma de criação com IA", slogan:"A fábrica onde suas ideias se tornam realidade.", cat:"labs", name:"FORJAS LABS", word:"FORJAS LABS", sub:"Plataforma de criação com IA", icon:"forjasFabrica",
    who:"Para quem quer criar, monitorar e publicar uma ideia",
    desc:"Tudo dentro do app, do início à publicação: você descreve a ideia, cria o projeto com IA, monta no Studio Visual e no Code Studio com os agentes trabalhando junto, testa, automatiza e publica — sem sair do FORJAS LABS.",
    feats:["Criação de projeto com IA, Studio Visual e Code Studio","Agentes MASTER, DESIGN, FRONT, CORE, DATA e QA","Testes, automações e publicação numa tela só","Loja, analytics e financeiro do projeto"],
@@ -1913,7 +1929,7 @@ var PRODUCTS = [
    tile:"radial-gradient(420px 220px at 80% 0%,rgba(255,150,50,.5),transparent 60%),linear-gradient(135deg,#160b2e,#3b1454 62%,#0a2a6b)",
    price:99, unit:"/mês", plans:[["Básico",99],["Intermediário",249],["Premium",997]],
    keys:"forjas labs fabrica ideia ideias criar criacao projeto ia inteligencia artificial studio visual code studio agentes master design front core data qa testes automacoes publicacao publicar loja analytics financeiro app site software monitorar impossivel"},
-  {id:"sentinela", seal:"Segurança privada e monitoramento", slogan:"Juntos por uma segurança mais forte, com tecnologia e inteligência.", cat:"inteligencia", name:"SENTINELA", word:"SENTINELA", sub:"Central de Monitoramento", icon:"sentinelaSeguranca",
+  {id:"sentinela", video:"videos/reel-sentinela-02.mp4", seal:"Segurança privada e monitoramento", slogan:"Juntos por uma segurança mais forte, com tecnologia e inteligência.", cat:"inteligencia", name:"SENTINELA", word:"SENTINELA", sub:"Central de Monitoramento", icon:"sentinelaSeguranca",
    who:"Para empresas de segurança, vigilantes e clientes monitorados",
    desc:"Segurança privada com central inteligente: pânico em 2 toques com localização, rondas com prova, ocorrências, câmeras e alarmes, escala e equipe — e a área do colaborador com folha de pagamento, férias, faltas e notícias.",
    feats:["Central inteligente com alerta automático do que precisa de atenção","Botão de pânico em 2 toques, com localização","Rondas com checklist e prova: hora, local e foto","Ocorrências com histórico, câmeras e alarmes acompanhados","Área do colaborador: folha de pagamento, férias, faltas e notícias","Escala, clientes, contratos, relatórios em CSV e modo offline"],
@@ -1921,7 +1937,7 @@ var PRODUCTS = [
    tile:"radial-gradient(420px 220px at 80% 0%,rgba(61,217,232,.5),transparent 60%),linear-gradient(135deg,#020a1f,#041a3d 62%,#0a2a6b)",
    price:null, unit:"", plans:null,
    keys:"sentinela seguranca privada monitoramento vigilancia vigilante ronda rondas panico ocorrencia camera cameras alarme alarmes escala equipe colaborador folha pagamento ferias falta faltas noticias central posto cliente contrato"},
-  {id:"mubr", seal:"Mobilidade em todo o Brasil", slogan:"Mobilidade com confiança, tecnologia e inovação.", cat:"mobilidade", name:"MU BR", word:"MU BR", sub:"Mobilidade", icon:"mubrMobilidade",
+  {id:"mubr", video:"videos/reel-mubr-02.mp4", seal:"Mobilidade em todo o Brasil", slogan:"Mobilidade com confiança, tecnologia e inovação.", cat:"mobilidade", name:"MU BR", word:"MU BR", sub:"Mobilidade", icon:"mubrMobilidade",
    who:"Para passageiros, motoristas e a gestão da operação",
    desc:"Mobilidade privada em todo o Brasil: você escolhe estado e cidade, busca o endereço, vê o preço fechado da corrida antes de pedir e acompanha o motorista ao vivo no mapa — com a assistente Lunna ajudando no caminho.",
    feats:["Funciona em qualquer estado e cidade do Brasil","Preço fechado antes de pedir, sem surpresa no fim","PIN de embarque que só o passageiro vê","Motorista ao vivo no mapa, compartilhamento da viagem e emergência 190","Agendamento, favoritos, histórico e avaliações","Motorista com cartão Online e ganhos; gestão define a tarifa de cada cidade","Pagamento por Pix, cartão ou dinheiro, registrado na corrida"],
@@ -1933,7 +1949,7 @@ var PRODUCTS = [
      ["Conforto","Mais conforto na viagem","R$ 11,90",["Bandeirada de R$ 3,50","R$ 2,66 por km","R$ 0,42 por minuto","Corrida mínima de R$ 11,90"]]
    ],
    keys:"mu br mubr mobilidade corrida corridas passageiro motorista uber 99 taxi transporte viagem viagens mapa lunna pin embarque preco fechado economico conforto tarifa tarifas cidade estado brasil agendamento"},
-  {id:"vitra", seal:"Clínica virtual white-label", slogan:"VITRA. Sua clínica virtual", cat:"saude", name:"VITRA", word:"VITRA", sub:"Sua Clínica Virtual", icon:"vitraClinicaVirtual",
+  {id:"vitra", video:"videos/reel-vitra-02.mp4", seal:"Clínica virtual white-label", slogan:"VITRA. Sua clínica virtual", cat:"saude", name:"VITRA", word:"VITRA", sub:"Sua Clínica Virtual", icon:"vitraClinicaVirtual",
    who:"Para médicos e clínicas de qualquer especialidade",
    desc:"Gestão completa da clínica em um só aplicativo: estoque, vários profissionais, agendamento online por link, lembretes, relatórios e teleconsulta com convite pelo WhatsApp. White-label, com o nome e a marca da sua clínica. Venda única, sem mensalidade.",
    feats:["Gestão completa: estoque, vários profissionais e relatórios","Agendamento online por link, com lembretes","Teleconsulta com convite pelo WhatsApp","White-label: o nome e a marca da sua clínica","Venda única de R$ 2.997, sem mensalidade"],
@@ -1941,7 +1957,7 @@ var PRODUCTS = [
    tile:"radial-gradient(420px 220px at 80% 0%,rgba(61,217,232,.5),transparent 60%),linear-gradient(135deg,#020a1f,#041a3d 62%,#0a3a6b)",
    price:2997, unit:" pagamento único", plans:null, oneTime:true,
    keys:"vitra saude clinica virtual medico clinica especialidade gestao completa estoque profissionais agendamento online link lembretes relatorios teleconsulta whatsapp white label marca propria venda unica compra unica sem mensalidade pagamento unico"},
-  {id:"cast-cuidadores", seal:"Cuidador de idoso, enfermeiro e acompanhante hospitalar", slogan:"Cuidado que conecta. Saúde que evolui.", cat:"saude", name:"CAST Cuidadores", word:"CAST", sub:"Cuidadores", icon:"castCuidadores",
+  {id:"cast-cuidadores", video:"videos/reel-cast-cuidadores-02.mp4", seal:"Cuidador de idoso, enfermeiro e acompanhante hospitalar", slogan:"Cuidado que conecta. Saúde que evolui.", cat:"saude", name:"CAST Cuidadores", word:"CAST", sub:"Cuidadores", icon:"castCuidadores",
    who:"Para famílias que precisam de cuidado e para profissionais de saúde",
    desc:"O aplicativo de serviços da Travassos Technology para contratar cuidador de idoso, enfermeiro e acompanhante hospitalar: o cliente busca, pede e paga pelo aplicativo, e o profissional cadastra o perfil e aceita ou recusa cada pedido. Não é vendido por assinatura: de cada serviço, o profissional recebe 80% e o CAST fica com 20% de comissão.",
    feats:["Só três serviços: cuidador de idoso, enfermeiro e acompanhante hospitalar","Cliente busca, pede e paga pelo aplicativo","Profissional cadastra o perfil e aceita ou recusa pedidos","Comissão de 20%: o profissional recebe 80% de cada serviço","Não é assinatura: você paga pelo serviço contratado"],
@@ -2409,6 +2425,11 @@ function openShowcase(id, target){
     b.textContent = p.oneTime ? (inMenu ? "Preço" : "Ver preço único") : p.service ? (inMenu ? "Serviços" : "Ver serviços") : (inMenu ? "Planos" : "Conhecer planos");
   });
   document.getElementById("showDesc").textContent = p.desc;
+  var vidWrap = document.getElementById("showVideoWrap");
+  var vid = document.getElementById("showVideo");
+  vid.pause();
+  if(p.video){ vid.src = p.video; vidWrap.classList.remove("hidden"); }
+  else { vid.removeAttribute("src"); vid.load(); vidWrap.classList.add("hidden"); }
   var extraEl = document.getElementById("showExtra");
   extraEl.textContent = EXTRA[id] || "";
   extraEl.classList.toggle("hidden", !EXTRA[id]);
@@ -2566,7 +2587,7 @@ document.addEventListener("click", function(e){
   var el = document.getElementById(targets[dest]);
   if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
 });
-function closeShowcase(){ simStop(); showOverlay.classList.remove("open"); }
+function closeShowcase(){ simStop(); var v=document.getElementById("showVideo"); if(v) v.pause(); showOverlay.classList.remove("open"); }
 
 document.addEventListener("click", function(e){
   var d = e.target.closest("[data-demo]");
@@ -2701,5 +2722,7 @@ loginForm.addEventListener("submit", function(e){
 });
 
 </script>
+<!-- BIZIVA afiliados: guarda o código do afiliado (?ref=) por 30 dias e coloca nos links de compra/teste -->
+<script src='https://biziva.com.br/ref.js' async></script>
 </body>
 </html>
