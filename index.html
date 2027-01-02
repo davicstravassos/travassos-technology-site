@@ -1029,6 +1029,7 @@
   .show-body{display:flex;flex-direction:column}
   .show-plans{order:1;margin-top:8px;border-top:0;padding-top:10px}
   #showDemo{order:2;margin-top:38px;border-top:1px solid var(--line);padding-top:28px}
+  #showDemo .stage,#showDemo .sim-label{display:none}
   .show-foot{order:3;flex-direction:column;align-items:center;gap:16px;border-top:0}
   .plans-title{margin:0;font-size:38px;font-weight:800;color:#fff}
   .plans-title span{color:#19c2ff}
@@ -2453,8 +2454,6 @@ function openShowcase(id, target){
       modalEl.scrollTop = sec.offsetTop - 12;
     });
   }
-  renderSimStep();
-  simPlay();
   document.getElementById("showClose").focus();
 }
 
@@ -2579,7 +2578,7 @@ document.addEventListener("click", function(e){
   if(!nav) return;
   var dest = nav.getAttribute("data-show-nav");
   if(dest === "planos"){ e.preventDefault(); showScrollTo("showPlansSection"); return; }
-  if(dest === "demonstracao"){ e.preventDefault(); showScrollTo("showDemo"); simPlay(); return; }
+  if(dest === "demonstracao"){ e.preventDefault(); showScrollTo("showVideoWrap"); var _v=document.getElementById("showVideo"); if(_v){ var _p=_v.play(); if(_p&&_p.catch){ _p.catch(function(){}); } } return; }
   if(dest === "produto"){ e.preventDefault(); showOverlay.querySelector(".modal").scrollTop = 0; return; }
   e.preventDefault();
   closeShowcase();
