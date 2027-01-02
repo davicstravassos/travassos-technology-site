@@ -2429,7 +2429,7 @@ function openShowcase(id, target){
   var vidWrap = document.getElementById("showVideoWrap");
   var vid = document.getElementById("showVideo");
   vid.pause();
-  if(p.video){ vid.src = p.video; vidWrap.classList.remove("hidden"); }
+  if(p.video){ vid.src = p.video; vidWrap.classList.add("hidden"); }
   else { vid.removeAttribute("src"); vid.load(); vidWrap.classList.add("hidden"); }
   var extraEl = document.getElementById("showExtra");
   extraEl.textContent = EXTRA[id] || "";
@@ -2578,7 +2578,7 @@ document.addEventListener("click", function(e){
   if(!nav) return;
   var dest = nav.getAttribute("data-show-nav");
   if(dest === "planos"){ e.preventDefault(); showScrollTo("showPlansSection"); return; }
-  if(dest === "demonstracao"){ e.preventDefault(); showScrollTo("showVideoWrap"); var _v=document.getElementById("showVideo"); if(_v){ var _p=_v.play(); if(_p&&_p.catch){ _p.catch(function(){}); } } return; }
+  if(dest === "demonstracao"){ e.preventDefault(); document.getElementById("showVideoWrap").classList.remove("hidden"); showScrollTo("showVideoWrap"); var _v=document.getElementById("showVideo"); if(_v){ var _p=_v.play(); if(_p&&_p.catch){ _p.catch(function(){}); } } return; }
   if(dest === "produto"){ e.preventDefault(); showOverlay.querySelector(".modal").scrollTop = 0; return; }
   e.preventDefault();
   closeShowcase();
